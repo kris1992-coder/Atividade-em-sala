@@ -1,3 +1,4 @@
+
 """
 Prova P1 - Tópicos Essenciais para Programação (parte Python)
 
@@ -8,8 +9,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Krislayne Ferreira de Souza"
+MATRICULA = "2026211510469"
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +22,26 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # ---------------------------------------------------------------------------
 
 resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
+Uma lista é uma estrutura que permite guardar vários valores em uma
+única variável. Os elementos ficam organizados em posições, começando
+pelo índice 0. Já o dicionário armazena informações em pares de chave
+e valor, permitindo encontrar um dado pelo nome da chave.
+
+Eu usaria uma lista para guardar as notas de um aluno e um dicionário
+para armazenar informações como nome e idade de uma pessoa.
+
+Exemplo de lista:
+
+notas = [7, 8, 9]
+print(notas[0])
+
+Exemplo de dicionário:
+
+aluno = {"nome": "Ana", "idade": 16}
+print(aluno["nome"])
+
+Na lista, acesso o elemento pela posição. No dicionário, acesso
+a informação pela chave correspondente.
 """
 
 
@@ -53,8 +73,20 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
+
+    for aluno in alunos:
+        notas = aluno["notas"]
+
+        if len(notas) > 0:
+            media = sum(notas) / len(notas)
+
+            if media >= media_minima:
+                aprovados.append(aluno["nome"])
+
+    aprovados.sort()
+
+    return aprovados
 
 
 # ---------------------------------------------------------------------------
